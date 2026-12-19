@@ -10,6 +10,7 @@ env/
 .env
 .env.*
 !.env.example
+!.env.production
 
 # Datasets (large files — download via instructions in dataset/README.md)
 dataset/raw/*

@@ -1,28 +1,21 @@
-# Render deployment blueprint (do NOT deploy automatically; for future manual deployment)
+# Render deployment blueprint (Free tier CPU backend)
+# Frontend is deployed separately on Firebase Hosting (Spark free plan).
 services:
   - type: web
-    name: face-emotion-recognition-api
+    name: face-emotion-recognition-ai-api
     env: python
-    rootDir: backend
-    buildCommand: pip install -r requirements.txt
-    startCommand: uvicorn app.main:app --host 0.0.0.0 --port $PORT
+    plan: free
+    buildCommand: pip install -r backend/requirements.txt
+    startCommand: uvicorn app.main:app --app-dir backend --host 0.0.0.0 --port $PORT
     healthCheckPath: /health
     envVars:
-      - key: CORS_ORIGINS
-        value: https://your-frontend-domain.onrender.com
-      - key: MODEL_PATH
-        value: models/best_emotion_cnn.pth
-      - key: MAX_UPLOAD_SIZE_MB
-        value: "5"
       - key: PYTHON_VERSION
         value: 3.10.11
-
-  - type: web
-    name: face-emotion-recognition-web
-    env: static
-    rootDir: frontend
-    buildCommand: npm install && npm run build
-    staticPublishPath: dist
-    envVars:
-      - key: VITE_API_BASE_URL
-        value: https://face-emotion-recognition-api.onrender.com
+      - key: FORCE_CPU
+        value: "true"
+      - key: MODEL_PATH
+        value: backend/models/best_emotion_cnn.pth
+      - key: MAX_UPLOAD_SIZE_MB
+        value: "5"
+      - key: ALLOWED_ORIGINS
+        value: https://face-emotion-recognition-ai.web.app,https://face-emotion-recognition-ai.firebaseapp.com

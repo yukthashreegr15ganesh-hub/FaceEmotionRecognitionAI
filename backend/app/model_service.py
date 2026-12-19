@@ -108,17 +108,28 @@ def _resolve_model_path() -> Path:
     env_path = os.getenv("MODEL_PATH")
     if env_path:
         p = Path(env_path)
-        if not p.is_absolute():
-            p = (Path(__file__).resolve().parent.parent / p).resolve()
-        return p
+        if p.is_absolute():
+            return p
+        # Support paths relative to either repo root (backend/models/...) or backend/ (models/...)
+        repo_candidate = (PROJECT_ROOT / p).resolve()
+        if repo_candidate.exists():
+            return repo_candidate
+        return (Path(__file__).resolve().parent.parent / p).resolve()
     return BEST_MODEL_PATH
+
+
+def _resolve_device() -> torch.device:
+    force_cpu = os.getenv("FORCE_CPU", "").strip().lower() in ("1", "true", "yes")
+    if force_cpu:
+        return torch.device("cpu")
+    return get_device()
 
 
 class EmotionModelService:
     """Manages lifecycle, inference, Grad-CAM explanations, and metadata for EmotionCNN."""
 
     def __init__(self) -> None:
-        self.device: torch.device = get_device()
+        self.device: torch.device = _resolve_device()
         self.model: EmotionCNN | None = None
         self.face_detector: FaceDetector | None = None
         self.metadata: dict[str, Any] = {}
@@ -135,6 +146,7 @@ class EmotionModelService:
     def load(self) -> None:
         """Load the trained CNN checkpoint, metadata JSON, and OpenCV face detector."""
         self.load_error = None
+        self.device = _resolve_device()
         model_path = _resolve_model_path()
         try:
             self.face_detector = FaceDetector()

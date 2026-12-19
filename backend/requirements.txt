@@ -1,5 +1,7 @@
-# FastAPI Backend Requirements (production / Render deployment)
-torch>=2.3.0
+# FastAPI Backend Requirements (Render Free CPU deployment)
+--extra-index-url https://download.pytorch.org/whl/cpu
+torch==2.5.1+cpu
+torchvision==0.20.1+cpu
 numpy>=1.24.0,<2.0.0
 Pillow>=10.0.0
 opencv-python-headless>=4.8.0
@@ -7,4 +9,3 @@ fastapi>=0.110.0
 uvicorn[standard]>=0.27.0
 python-multipart>=0.0.9
 pydantic>=2.6.0
-pydantic-settings>=2.2.0
