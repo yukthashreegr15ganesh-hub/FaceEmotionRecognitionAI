@@ -1,0 +1,131 @@
+{
+  "checkpoint": "best_emotion_cnn.pth",
+  "best_epoch": 64,
+  "test_samples": 3572,
+  "test_accuracy": 0.6842,
+  "macro_precision": 0.6597,
+  "macro_recall": 0.6638,
+  "macro_f1": 0.6593,
+  "weighted_precision": 0.6809,
+  "weighted_recall": 0.6842,
+  "weighted_f1": 0.6799,
+  "per_class": {
+    "Angry": {
+      "precision": 0.5984,
+      "recall": 0.6242,
+      "f1_score": 0.6111,
+      "support": 487
+    },
+    "Disgust": {
+      "precision": 0.6316,
+      "recall": 0.6545,
+      "f1_score": 0.6429,
+      "support": 55
+    },
+    "Fear": {
+      "precision": 0.5661,
+      "recall": 0.4092,
+      "f1_score": 0.475,
+      "support": 523
+    },
+    "Happy": {
+      "precision": 0.8875,
+      "recall": 0.8895,
+      "f1_score": 0.8885,
+      "support": 878
+    },
+    "Sad": {
+      "precision": 0.5493,
+      "recall": 0.5456,
+      "f1_score": 0.5475,
+      "support": 592
+    },
+    "Surprise": {
+      "precision": 0.7518,
+      "recall": 0.781,
+      "f1_score": 0.7661,
+      "support": 411
+    },
+    "Neutral": {
+      "precision": 0.6335,
+      "recall": 0.7428,
+      "f1_score": 0.6838,
+      "support": 626
+    }
+  },
+  "confusion_matrix": [
+    [
+      304,
+      11,
+      43,
+      13,
+      63,
+      6,
+      47
+    ],
+    [
+      9,
+      36,
+      3,
+      3,
+      2,
+      1,
+      1
+    ],
+    [
+      79,
+      5,
+      214,
+      9,
+      98,
+      61,
+      57
+    ],
+    [
+      16,
+      1,
+      13,
+      781,
+      15,
+      22,
+      30
+    ],
+    [
+      56,
+      3,
+      48,
+      28,
+      323,
+      8,
+      126
+    ],
+    [
+      12,
+      0,
+      38,
+      23,
+      9,
+      321,
+      8
+    ],
+    [
+      32,
+      1,
+      19,
+      23,
+      78,
+      8,
+      465
+    ]
+  ],
+  "classes": [
+    "Angry",
+    "Disgust",
+    "Fear",
+    "Happy",
+    "Sad",
+    "Surprise",
+    "Neutral"
+  ],
+  "classification_report_text": "              precision    recall  f1-score   support\n\n       Angry     0.5984    0.6242    0.6111       487\n     Disgust     0.6316    0.6545    0.6429        55\n        Fear     0.5661    0.4092    0.4750       523\n       Happy     0.8875    0.8895    0.8885       878\n         Sad     0.5493    0.5456    0.5475       592\n    Surprise     0.7518    0.7810    0.7661       411\n     Neutral     0.6335    0.7428    0.6838       626\n\n    accuracy                         0.6842      3572\n   macro avg     0.6597    0.6638    0.6593      3572\nweighted avg     0.6809    0.6842    0.6799      3572\n"
+}

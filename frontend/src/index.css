@@ -1,0 +1,28 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    background-image:
+      radial-gradient(circle at 0% 0%, rgba(224, 242, 254, 0.55) 0%, transparent 45%),
+      radial-gradient(circle at 100% 0%, rgba(204, 251, 241, 0.5) 0%, transparent 45%);
+    background-attachment: fixed;
+  }
+}
+
+.card-surface {
+  @apply bg-white/95 backdrop-blur-sm rounded-2xl border border-slate-200/80 shadow-sm;
+}
+
+.gradient-primary {
+  @apply bg-gradient-to-r from-sky-600 to-teal-600;
+}
+
+.gradient-text {
+  @apply bg-gradient-to-r from-sky-700 to-teal-600 bg-clip-text text-transparent;
+}

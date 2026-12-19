@@ -1,0 +1,123 @@
+{
+  "dataset_name": "FER2013 (Facial Expression Recognition 2013)",
+  "source_mirror": "https://huggingface.co/datasets/AutumnQiu/fer2013",
+  "original_source": "ICML 2013 Challenges in Representation Learning: Facial Expression Recognition Challenge (Goodfellow et al., 2013)",
+  "license_note": "Research/educational use; original dataset distributed via Kaggle ICML 2013 challenge terms.",
+  "image_size": [
+    48,
+    48
+  ],
+  "channels": 1,
+  "color_mode": "Grayscale (L)",
+  "classes": [
+    "Angry",
+    "Disgust",
+    "Fear",
+    "Happy",
+    "Sad",
+    "Surprise",
+    "Neutral"
+  ],
+  "raw_total_samples": 35887,
+  "clean_total_samples": 34034,
+  "deduplication": {
+    "raw_internal_exact_duplicates": {
+      "train": 1236,
+      "val": 26,
+      "test": 17
+    },
+    "val_removed_total": 69,
+    "val_overlapping_test": 46,
+    "test_removed_internal_dups": 17,
+    "train_removed_total": 1767,
+    "train_overlapping_val_or_test": 703
+  },
+  "normalization_train_only": {
+    "mean": 0.505199,
+    "std": 0.254684
+  },
+  "class_imbalance_ratio_train": 19.97,
+  "total_class_counts_clean": {
+    "Angry": 4727,
+    "Disgust": 461,
+    "Fear": 4816,
+    "Happy": 8798,
+    "Sad": 5924,
+    "Surprise": 3258,
+    "Neutral": 6050
+  },
+  "splits": {
+    "train": {
+      "split": "train",
+      "source_file": "train-00000-of-00001.parquet",
+      "raw_rows": 28709,
+      "valid_rows": 28709,
+      "missing_cells": 0,
+      "corrupted_images": 0,
+      "invalid_labels": 0,
+      "non_grayscale_converted": 28709,
+      "resized_to_48x48": 0,
+      "original_sizes": {
+        "48x48": 28709
+      },
+      "clean_rows": 26942,
+      "class_counts": {
+        "Angry": 3782,
+        "Disgust": 352,
+        "Fear": 3804,
+        "Happy": 7031,
+        "Sad": 4683,
+        "Surprise": 2465,
+        "Neutral": 4825
+      }
+    },
+    "val": {
+      "split": "val",
+      "source_file": "valid-00000-of-00001.parquet",
+      "raw_rows": 3589,
+      "valid_rows": 3589,
+      "missing_cells": 0,
+      "corrupted_images": 0,
+      "invalid_labels": 0,
+      "non_grayscale_converted": 3589,
+      "resized_to_48x48": 0,
+      "original_sizes": {
+        "48x48": 3589
+      },
+      "clean_rows": 3520,
+      "class_counts": {
+        "Angry": 458,
+        "Disgust": 54,
+        "Fear": 489,
+        "Happy": 889,
+        "Sad": 649,
+        "Surprise": 382,
+        "Neutral": 599
+      }
+    },
+    "test": {
+      "split": "test",
+      "source_file": "test-00000-of-00001.parquet",
+      "raw_rows": 3589,
+      "valid_rows": 3589,
+      "missing_cells": 0,
+      "corrupted_images": 0,
+      "invalid_labels": 0,
+      "non_grayscale_converted": 3589,
+      "resized_to_48x48": 0,
+      "original_sizes": {
+        "48x48": 3589
+      },
+      "clean_rows": 3572,
+      "class_counts": {
+        "Angry": 487,
+        "Disgust": 55,
+        "Fear": 523,
+        "Happy": 878,
+        "Sad": 592,
+        "Surprise": 411,
+        "Neutral": 626
+      }
+    }
+  }
+}
